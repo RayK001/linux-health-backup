@@ -17,4 +17,11 @@ log_line() {
     local msg ="$2"
     printf "[%s] [%s] %s\n" "$(timestamp)" "$level" "$msg" | tee -a "$LOG_FILE"
 }
-
+disk_used=$(df -p / | awk 'NR==2 {gsub("%", ""); print $5}')
+if ((disk_used >= DISK_FAIL_PCT)); then
+    log_line "FAIL" "Root disk usage is ${disk_used}% (limit: ${DISK_FAIL_PCT}%)"
+elif ((disk_used >= DISK_WARN_PCT)); then
+    log_line "WARN" "Root disk usage is ${disk_used}% (limit: ${DISK_WARN_PCT}%)"
+else
+    log_line "OK" "Root disk usage is ${disk_used}%"
+fi
