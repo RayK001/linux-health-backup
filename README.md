@@ -30,9 +30,9 @@ Here is how everthing is defined.
 - `SERVICES` — list of services to check (default: `"ssh"` and `"cron"`)
 
 ## What i learn
-#!/usr/bin/env bash tells Linux which shell to use so Bash features work reliably
+`!/usr/bin/env` bash tells Linux which shell to use so Bash features work reliably
 
-How set -euo pipefail acts as safety guardrails so failed commands, unset variables, or broken pipelines do not silently pass
+How `set -euo pipefail` acts as safety guardrails so failed commands, unset variables, or broken pipelines do not silently pass
 
 using warning (WARN) and failure (FAIL) thresholds (80% and 90%) helps distinguish an early heads-up from a critical problem
 
