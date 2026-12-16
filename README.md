@@ -51,3 +51,19 @@ Before running checks, `health_check.sh` creates the log folder if it does not e
 - How `printf` with `tee -a` prints live status updates while appending history to the log file.
 - How `git pull` resolves `fetch first` push rejections and why staging with `git add` is required before `git commit`.
 
+### Disk Space Check
+
+`health_check.sh` checks usage on the root filesystem (`/`) using `df -P /` and `awk` to extract the usage percentage without the `%` symbol:
+- Logs `FAIL` when usage reaches `DISK_FAIL_PCT` (default `90%`)
+- Logs `WARN` when usage reaches `DISK_WARN_PCT` (default `80%`)
+- Logs `OK` when usage is below the warning threshold
+
+## What i learned
+
+To prevent the system from running out of storage, `health_check.sh` checks how full the main drive (`/`) is and writes a clear status message:
+
+It asks Linux for the current storage usage (`df -P /`) and extracts just the percentage number (for example, turning `45%` into `45`) so the script can compare numbers easily.
+
+- `OK` — Storage usage is below `80%` (everything is fine).
+- `WARN` — Storage usage is between `80%` and `89%` (early heads-up to clean up files).
+- `FAIL` — Storage usage is `90%` or higher (critical warning—disk is almost full).
