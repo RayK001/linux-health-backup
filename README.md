@@ -29,7 +29,7 @@ Here is how everthing is defined.
 - `DISK_FAIL_PCT` — disk usage percentage that triggers a `FAIL` (default: `90`)
 - `SERVICES` — list of services to check (default: `"ssh"` and `"cron"`)
 
-## What i learn
+## What i learned
 `!/usr/bin/env` bash tells Linux which shell to use so Bash features work reliably
 
 How `set -euo pipefail` acts as safety guardrails so failed commands, unset variables, or broken pipelines do not silently pass
@@ -37,4 +37,17 @@ How `set -euo pipefail` acts as safety guardrails so failed commands, unset vari
 using warning (WARN) and failure (FAIL) thresholds (80% and 90%) helps distinguish an early heads-up from a critical problem
 
 storing service names like ssh and cron in an array (SERVICES) makes checking multiple services cleaner and easier to expand later
+
+### Log Directory and Helper Functions
+
+Before running checks, `health_check.sh` creates the log folder if it does not exist (`mkdir -p`) and sets up two helper functions:
+- `timestamp` — formats the current time in UTC for each log line
+- `log_line` — prints status lines (`OK`, `WARN`, `FAIL`) on screen and appends them to the log file
+
+## What i learned
+
+- How `mkdir -p` creates missing log folders safely before writing log entries.
+- How helper functions (`timestamp`, `log_line`) and `local` variables keep script logic organized and avoid variable clashes.
+- How `printf` with `tee -a` prints live status updates while appending history to the log file.
+- How `git pull` resolves `fetch first` push rejections and why staging with `git add` is required before `git commit`.
 
