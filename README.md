@@ -67,3 +67,19 @@ It asks Linux for the current storage usage (`df -P /`) and extracts just the pe
 - `OK` — Storage usage is below `80%` (everything is fine).
 - `WARN` — Storage usage is between `80%` and `89%` (early heads-up to clean up files).
 - `FAIL` — Storage usage is `90%` or higher (critical warning—disk is almost full).
+
+### RAM (Memory) Check
+
+To make sure the system is not running low on active memory, `health_check.sh` checks how much RAM is currently in use:
+
+- **How it works:** It runs the `free` command to read total and used memory, calculates the percentage used, and rounds it to a whole number (for example, `64`).
+- **What the statuses mean:**
+  - `OK` — RAM usage is below `80%` (plenty of memory available).
+  - `WARN` — RAM usage is between `80%` and `89%` (memory is getting busy).
+  - `FAIL` — RAM usage is `90%` or higher (critical warning—system may slow down or run out of memory).
+
+### What I Learned (RAM Usage Check)
+
+- **Reading memory usage with `free`:** The `free` command shows both RAM (`Mem:`) and swap space, so I can target only the `Mem:` line with `awk '/^Mem:/ ...'`.
+- **Doing math and rounding in `awk`:** Unlike `df`, `free` does not give a percentage directly. I learned to calculate `($3/$2)*100` and use `printf "%.0f"` to round the result to a whole number so Bash can compare it cleanly.
+- **Reusing patterns across checks:** Using the same `if / elif / else` logic and `log_line` helper makes adding new system checks fast and keeps the script consistent.
